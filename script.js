@@ -305,17 +305,40 @@ function drawGame() {
   ctx.save();
   ctx.translate(ship.x, ship.y);
   ctx.rotate(ship.angle);
+
+  ctx.shadowBlur = 10;
+  ctx.shadowColor = '#00e5ff';
+
   ctx.beginPath();
-  ctx.fillStyle = '#7ed6ff';
-  ctx.strokeStyle = '#f5f7ff';
-  ctx.lineWidth = 2;
+  ctx.fillStyle = '#00e5ff';
+  ctx.strokeStyle = '#d9f9ff';
+  ctx.lineWidth = 2.2;
   ctx.moveTo(ship.radius, 0);
-  ctx.lineTo(-ship.radius * 0.8, ship.radius * 0.6);
-  ctx.lineTo(-ship.radius * 0.4, 0);
-  ctx.lineTo(-ship.radius * 0.8, -ship.radius * 0.6);
+  ctx.lineTo(ship.radius * 0.35, ship.radius * 0.5);
+  ctx.lineTo(-ship.radius * 0.2, ship.radius * 0.7);
+  ctx.lineTo(-ship.radius * 0.8, ship.radius * 0.4);
+  ctx.lineTo(-ship.radius * 0.55, 0);
+  ctx.lineTo(-ship.radius * 0.8, -ship.radius * 0.4);
+  ctx.lineTo(-ship.radius * 0.2, -ship.radius * 0.7);
+  ctx.lineTo(ship.radius * 0.35, -ship.radius * 0.5);
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
+
+  ctx.beginPath();
+  ctx.fillStyle = '#f7fdff';
+  ctx.arc(ship.radius * 0.2, 0, ship.radius * 0.22, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.fillStyle = '#ffb347';
+  ctx.moveTo(-ship.radius * 0.55, ship.radius * 0.16);
+  ctx.lineTo(-ship.radius * 0.95, 0);
+  ctx.lineTo(-ship.radius * 0.55, -ship.radius * 0.16);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
   ctx.restore();
 }
 
